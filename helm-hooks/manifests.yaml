@@ -13,6 +13,8 @@ spec:
         - name: upgrade-sql-schema
           image: alpine:latest
           command: ["sleep", "5"]
+          securityContext:
+            allowPrivilegeEscalation: false
       restartPolicy: Never
 ---
 apiVersion: batch/v1
@@ -30,6 +32,8 @@ spec:
         - name: page-up
           image: alpine:latest
           command: ["sleep", "2"]
+          securityContext:
+            allowPrivilegeEscalation: false
       restartPolicy: Never
   backoffLimit: 0
 ---
@@ -50,6 +54,8 @@ spec:
       containers:
         - name: main
           image: nginx:latest
+          securityContext:
+            allowPrivilegeEscalation: false
 ---
 apiVersion: v1
 kind: Service
@@ -79,4 +85,6 @@ spec:
         - name: page-down
           image: alpine:latest
           command: ["sleep", "2"]
+          securityContext:
+            allowPrivilegeEscalation: false
       restartPolicy: Never
